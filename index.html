@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Special Question ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+height:100vh;
+overflow:hidden;
+background:linear-gradient(135deg,#ffd6e7,#fff5f8);
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.container{
+padding:20px;
+max-width:700px;
+z-index:2;
+}
+
+h1{
+color:#ff2d75;
+font-size:2.2rem;
+margin-bottom:20px;
+}
+
+p{
+font-size:1.2rem;
+color:#444;
+margin-bottom:15px;
+}
+
+#countdown{
+font-size:1.4rem;
+font-weight:bold;
+color:#ff2d75;
+margin:20px 0;
+}
+
+button{
+padding:15px 35px;
+font-size:20px;
+border:none;
+border-radius:50px;
+cursor:pointer;
+margin:10px;
+transition:0.3s;
+}
+
+#yes{
+background:#28a745;
+color:white;
+}
+
+#yes:hover{
+transform:scale(1.1);
+}
+
+#no{
+background:#ff4d4d;
+color:white;
+position:absolute;
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:0.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+}
+100%{
+transform:translateY(-120vh);
+}
+}
+
+.success{
+font-size:2rem;
+color:#ff2d75;
+animation:pop 1s ease;
+}
+
+@keyframes pop{
+0%{transform:scale(0);}
+100%{transform:scale(1);}
+}
+</style>
+</head>
+<body>
+
+<div class="container" id="main">
+
+<h1>❤️ Secret Mission ❤️</h1>
+
+<p>I've been thinking...</p>
+
+<p>Instead of saying "sometime",</p>
+
+<p>I'd like to make it a real date.</p>
+
+<div id="countdown"></div>
+
+<p><b>Will you go on a date with me on June 6? 🌹</b></p>
+
+<p>✨ Good food<br>
+✨ Good conversations<br>
+✨ Good company</p>
+
+<br>
+
+<button id="yes">YES ❤️</button>
+<button id="no">NO 😜</button>
+
+</div>
+
+<script>
+
+// Countdown
+const targetDate = new Date("June 6, 2026 00:00:00").getTime();
+
+setInterval(()=>{
+const now = new Date().getTime();
+const distance = targetDate - now;
+
+const days = Math.floor(distance/(1000*60*60*24));
+const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+
+document.getElementById("countdown").innerHTML =
+"⏳ " + days + " days " + hours + " hours until June 6";
+},1000);
+
+// Moving NO button
+const noBtn = document.getElementById("no");
+
+noBtn.addEventListener("mouseover",()=>{
+const x = Math.random()*(window.innerWidth-120);
+const y = Math.random()*(window.innerHeight-80);
+
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+});
+
+// YES button
+document.getElementById("yes").onclick = function(){
+
+document.body.innerHTML = `
+<div style="display:flex;height:100vh;justify-content:center;align-items:center;text-align:center;padding:20px;">
+<div>
+<h1 class="success">🎉 Date Confirmed 🎉</h1>
+<br>
+<p style="font-size:28px;color:#ff2d75;">
+Mission Accepted ❤️
+</p>
+<br>
+<p style="font-size:22px;">
+See you on June 6 🌹
+</p>
+<br>
+<p style="font-size:18px;">
+Now I officially have something to look forward to 😊
+</p>
+</div>
+</div>
+`;
+};
+
+// Floating Hearts
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(Math.random()*20+15)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+
+},400);
+
+</script>
+
+</body>
+</html>
